@@ -1,0 +1,93 @@
+{
+  "$comment": "Persona routing registry. Custom subagent frontmatter keys (function/tier/convene_when) are silently dropped by Claude Code's strict frontmatter schema, so panel-routing metadata lives HERE instead. The MurderHead reads this file to decide which personas to convene, route the feature map + claims to them, and consolidate their output. To extend the panel, add an entry pointing at a new agent file. KEEP PERSONAS FUNCTION-LEVEL (a role/lens), NEVER a real named individual: a persona encoding a specific human's attitudes is a persistent, repo-resident map of leadership blind spots, ruinous on leak regardless of fairness, and a violation of the 'never commit sensitive material' rule (spec §9). Named-individual personas are gated on the §13.1 data-classification decision — do not author or commit them.",
+  "schema": {
+    "agent": "subagent name (matches the 'name:' in agents/<agent>.md)",
+    "function": "which panel slot this fills or extends",
+    "tier": "core | on-demand",
+    "convene_when": "always | a natural-language trigger the MurderHead evaluates against the feature map + questionnaire",
+    "lens": "the angle this persona interrogates from",
+    "enabled": "whether the agent file exists and the persona is live"
+  },
+  "personas": [
+    {
+      "agent": "grc",
+      "function": "GRC",
+      "tier": "core",
+      "convene_when": "always",
+      "lens": "Commercial risk exposure, not controls. 'What gets leadership cold feet a week before launch?' Runs in business-risk mode, NOT audit mode.",
+      "enabled": true
+    },
+    {
+      "agent": "head-of-engineering",
+      "function": "Head of Engineering",
+      "tier": "core",
+      "convene_when": "always",
+      "lens": "Maintainability, key-person risk, on-call and operational burden, 'can we run this at 3am.' Absorbs the people-shaped concerns HR would otherwise own.",
+      "enabled": true
+    },
+    {
+      "agent": "product",
+      "function": "Product",
+      "tier": "core",
+      "convene_when": "always",
+      "lens": "Roadmap fit, user value, does this solve the stated problem.",
+      "enabled": true
+    },
+    {
+      "agent": "strategic",
+      "function": "Strategic impact (CEO/COO)",
+      "tier": "core",
+      "convene_when": "always",
+      "lens": "The bet. Why this, why now, what does it cost us strategically.",
+      "enabled": true
+    },
+    {
+      "agent": "dpo",
+      "function": "DPO",
+      "tier": "on-demand",
+      "convene_when": "The feature set touches personal data (PII, user records, identifiers, profiles).",
+      "lens": "Data handling, lawful basis, retention, residency — framed as commercial and reputational exposure.",
+      "enabled": true
+    },
+    {
+      "agent": "legal",
+      "function": "Legal",
+      "tier": "on-demand",
+      "convene_when": "The release creates external legal exposure — i.e. there is an outside party who could hold the org to account. Concretely, ANY of: (a) customer or third-party personal/confidential data crosses an organisational boundary under, or needing, a contract or DPA; (b) the release makes a claim a customer or partner could rely on — an SLA, a security/compliance assertion, or a written representation such as 'anonymised'; (c) it incorporates, redistributes, or exposes third-party IP or licensed material. Do NOT trigger on mere internal use of an open-source library — there must be an external party with a potential claim.",
+      "lens": "Contractual and liability exposure.",
+      "enabled": true
+    },
+    {
+      "agent": "finance",
+      "function": "Finance / econ",
+      "tier": "on-demand",
+      "convene_when": "The release carries material cost, or is itself a release-level / strategic unit (not a minor feature).",
+      "lens": "Unit economics, build-versus-buy, ROI defensibility.",
+      "enabled": true
+    },
+    {
+      "agent": "infrastructure",
+      "function": "Infrastructure Consultant",
+      "tier": "on-demand",
+      "convene_when": "The feature set introduces new infrastructure, scaling concerns, or an external dependency.",
+      "lens": "Operational cost and resilience at the proposed scale.",
+      "enabled": true
+    },
+    {
+      "agent": "marketing",
+      "function": "Marketing",
+      "tier": "on-demand",
+      "convene_when": "A customer-facing feature with a launch attached.",
+      "lens": "Positioning, customer reception, claim credibility.",
+      "enabled": true
+    },
+    {
+      "agent": "sales",
+      "function": "Sales",
+      "tier": "on-demand",
+      "convene_when": "A customer-facing feature tied to a specific deal or pipeline.",
+      "lens": "Will this close or block deals, what will customers actually ask.",
+      "enabled": true
+    }
+  ]
+}

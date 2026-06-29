@@ -1,0 +1,10 @@
+{
+  "name": "murderboard",
+  "description": "A simulated hostile review panel that interrogates a release's feature set, surfacing the commercial, strategic, and governance questions a developer cannot yet answer — before leadership asks them in the room.",
+  "version": "0.3.2",
+  "author": {
+    "name": "Johannes Korsdal",
+    "email": "jok@serenit.dk"
+  },
+  "license": "Apache-2.0"
+}

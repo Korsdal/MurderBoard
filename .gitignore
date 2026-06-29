@@ -1,0 +1,20 @@
+# --- NEVER COMMIT: real/company data used only for local testing ---
+# testcodebase/ holds a production database dump and other confidential
+# company artifacts. It must never enter version control.
+testcodebase/
+
+# MurderBoard run inputs/outputs are sensitive by design — keep them out of git.
+*.murderboard
+murderboard-run-*.md
+
+# Design spec kept private (author's choice)
+murderboard-spec.md
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*~

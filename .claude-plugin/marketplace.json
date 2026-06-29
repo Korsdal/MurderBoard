@@ -1,0 +1,21 @@
+{
+  "name": "murderboard",
+  "owner": {
+    "name": "Johannes Korsdal",
+    "email": "jok@serenit.dk"
+  },
+  "description": "Marketplace for the MurderBoard plugin.",
+  "plugins": [
+    {
+      "name": "murderboard",
+      "source": "./murderboard",
+      "description": "A simulated hostile review panel that interrogates a release's feature set, surfacing the commercial, strategic, and governance questions a developer cannot yet answer before leadership asks them.",
+      "version": "0.3.2",
+      "author": {
+        "name": "Johannes Korsdal",
+        "email": "jok@serenit.dk"
+      },
+      "license": "Apache-2.0"
+    }
+  ]
+}
